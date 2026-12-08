@@ -39,7 +39,7 @@ npm run preview
 
 專案含 [`render.yaml`](render.yaml)，建立 Render Static Site 時可連結 GitHub 儲存庫並使用設定檔：
 
-- 建置命令：`npm install && npm run build`
+- Render 會依 `pnpm-lock.yaml` 安裝依賴；建置命令：`pnpm run build`
 - 發布目錄：`dist`
 - SPA fallback：所有路徑 rewrite 至 `/index.html`，支援重新整理子頁面。
 
