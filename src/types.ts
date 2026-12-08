@@ -6,5 +6,7 @@ export type Question = {
   referenceAnswer: string | null; scoringStandard: string | null
   sourcePage: number | null; answerPdfPage: number | null
   sourcePdf: string; scoringPdf: string | null; materialSource: string; reviewStatus: string
+  classificationStatus?: '已確認' | '待確認'; classificationReason?: string
 }
 export type Attempt = { questionId: string; answer: string; correct: boolean | null; timestamp: number; kind: 'choice' | 'self-check'; mastered?: boolean }
+

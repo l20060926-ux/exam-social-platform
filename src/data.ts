@@ -1,8 +1,21 @@
 import raw from './data/questions.json'
-import type { Attempt, Question } from './types'
+import classificationRaw from './data/subject-classification.json'
+import type { Attempt, Question, Subject } from './types'
 
 // 選項抽取尚未完整確認的兩題保留於原始 JSON/報告，但不提供給學生練習。
-export const questions = (raw as { items: Question[] }).items.filter(q => q.reviewStatus !== 'needs_option_and_subject_review')
+type ClassificationRecord = { id: string; subject: Subject | null; status: '已確認' | '待確認'; reason: string }
+const classificationById = new Map((classificationRaw as { items: ClassificationRecord[] }).items.map(item => [item.id, item]))
+export const questions = (raw as { items: Question[] }).items
+  .filter(q => q.reviewStatus !== 'needs_option_and_subject_review')
+  .map(q => {
+    const classification = classificationById.get(q.id)
+    return {
+      ...q,
+      subject: (classification?.subject ?? q.subject) as Subject | null,
+      classificationStatus: classification?.status ?? (q.subject ? '已確認' : '待確認'),
+      classificationReason: classification?.reason ?? '目前沒有足夠資料確認主要科目。',
+    }
+  })
 export const subjects = ['歷史', '地理', '公民'] as const
 const ATTEMPTS = 'gsat-social-attempts-v1'
 const FAVORITES = 'gsat-social-favorites-v1'
@@ -30,3 +43,4 @@ export function submitSelfCheck(q: Question, answer: string, mastered: boolean) 
   const records = getAttempts(); records.push({ questionId: q.id, answer, correct: null, timestamp: Date.now(), kind: 'self-check', mastered }); write(ATTEMPTS, records)
   saveAnswer(q.id, answer)
 }
+
