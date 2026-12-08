@@ -1,4 +1,3 @@
-Warning: fs was declared with const; use let for reassignable variables.
 # 社會Cram School
 
 給高中學生使用的學測社會科歷屆試題練習網站。介面採繁體中文（台灣），題庫依使用者提供的 111～115 年 PDF 建立，答題紀錄與收藏只存在瀏覽器 LocalStorage。
